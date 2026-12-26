@@ -1,0 +1,1140 @@
+{
+  "categories": [
+    {
+      "id": "pizza",
+      "name": "Pizza",
+      "blurb": "Five vegetarian, three chicken."
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "blurb": "White, red, pink or aglio olio, with or without chicken."
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "blurb": "Classic, cheese, paneer and peri peri."
+    },
+    {
+      "id": "fries",
+      "name": "Fries",
+      "blurb": "Plain salted through to fully loaded."
+    },
+    {
+      "id": "quick-bites",
+      "name": "Quick bites",
+      "blurb": "Garlic bread and small fried plates for the table."
+    },
+    {
+      "id": "momos",
+      "name": "Momos",
+      "blurb": "Steamed or fried."
+    },
+    {
+      "id": "maggie",
+      "name": "Maggie",
+      "blurb": "Eight bowls, from plain masala to chicken and cheese."
+    },
+    {
+      "id": "milkshakes",
+      "name": "Milkshakes",
+      "blurb": "Chocolate, Oreo and Kit Kat."
+    },
+    {
+      "id": "cold-coffee",
+      "name": "Cold coffee",
+      "blurb": "Classic, chocolate, salted caramel and hazelnut."
+    },
+    {
+      "id": "hot-drinks",
+      "name": "Coffee and hot chocolate",
+      "blurb": "Hot coffee from ₹60."
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "blurb": "Plain, ginger, elaichi or lemon."
+    },
+    {
+      "id": "iced-tea",
+      "name": "Iced tea",
+      "blurb": "Peach or lemon."
+    }
+  ],
+  "items": [
+    {
+      "id": "casa-margherita",
+      "categoryId": "pizza",
+      "name": "Casa Margherita",
+      "price": 200,
+      "diet": "veg",
+      "ingredients": [
+        "Pizza base",
+        "tomato sauce",
+        "mozzarella",
+        "basil"
+      ],
+      "photo": "casa-margherita",
+      "available": true
+    },
+    {
+      "id": "farm-house-royale",
+      "categoryId": "pizza",
+      "name": "Farm House Royale",
+      "price": 240,
+      "diet": "veg",
+      "ingredients": [
+        "Pizza base",
+        "tomato sauce",
+        "mozzarella",
+        "mixed vegetables"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "paneer-tikka-pizza",
+      "categoryId": "pizza",
+      "name": "Paneer Tikka Pizza",
+      "price": 260,
+      "diet": "veg",
+      "ingredients": [
+        "Pizza base",
+        "paneer tikka",
+        "mozzarella",
+        "capsicum",
+        "onion"
+      ],
+      "photo": "paneer-tikka-pizza",
+      "available": true
+    },
+    {
+      "id": "paneer-tandoori-pizza",
+      "categoryId": "pizza",
+      "name": "Paneer Tandoori Pizza",
+      "price": 260,
+      "diet": "veg",
+      "ingredients": [
+        "Pizza base",
+        "tandoori paneer",
+        "mozzarella",
+        "onion"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "paneer-makhni-pizza",
+      "categoryId": "pizza",
+      "name": "Paneer Makhni Pizza",
+      "price": 260,
+      "diet": "veg",
+      "ingredients": [
+        "Pizza base",
+        "makhni sauce",
+        "paneer",
+        "mozzarella"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-tikka-pizza",
+      "categoryId": "pizza",
+      "name": "Chicken Tikka Pizza",
+      "price": 280,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pizza base",
+        "chicken tikka",
+        "mozzarella",
+        "onion",
+        "coriander"
+      ],
+      "photo": "chicken-tikka-pizza",
+      "available": true
+    },
+    {
+      "id": "chicken-tandoori-pizza",
+      "categoryId": "pizza",
+      "name": "Chicken Tandoori Pizza",
+      "price": 280,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pizza base",
+        "tandoori chicken",
+        "mozzarella",
+        "onion"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-keema-pizza",
+      "categoryId": "pizza",
+      "name": "Chicken Keema Pizza",
+      "price": 300,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pizza base",
+        "chicken keema",
+        "mozzarella",
+        "onion"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "white-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "White Sauce Pasta",
+      "price": 250,
+      "diet": "veg",
+      "ingredients": [
+        "Pasta",
+        "milk",
+        "butter",
+        "flour",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "red-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "Red Sauce Pasta",
+      "price": 260,
+      "diet": "veg",
+      "ingredients": [
+        "Pasta",
+        "tomato sauce",
+        "garlic",
+        "herbs"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "pink-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "Pink Sauce Pasta",
+      "price": 270,
+      "diet": "veg",
+      "ingredients": [
+        "Pasta",
+        "tomato sauce",
+        "cream",
+        "cheese",
+        "herbs"
+      ],
+      "photo": "pink-sauce-pasta",
+      "available": true
+    },
+    {
+      "id": "aglio-olio-pasta",
+      "categoryId": "pasta",
+      "name": "Aglio Olio Pasta",
+      "price": 270,
+      "diet": "veg",
+      "ingredients": [
+        "Pasta",
+        "olive oil",
+        "garlic",
+        "chilli flakes"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-white-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "Chicken White Sauce Pasta",
+      "price": 290,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pasta",
+        "chicken",
+        "milk",
+        "butter",
+        "flour",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-red-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "Chicken Red Sauce Pasta",
+      "price": 300,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pasta",
+        "chicken",
+        "tomato sauce",
+        "garlic",
+        "herbs"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-aglio-olio-pasta",
+      "categoryId": "pasta",
+      "name": "Chicken Aglio Olio Pasta",
+      "price": 310,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pasta",
+        "chicken",
+        "olive oil",
+        "garlic",
+        "chilli flakes"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-pink-sauce-pasta",
+      "categoryId": "pasta",
+      "name": "Chicken Pink Sauce Pasta",
+      "price": 310,
+      "diet": "nonveg",
+      "ingredients": [
+        "Pasta",
+        "chicken",
+        "tomato sauce",
+        "cream",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "veg-classic-burger",
+      "categoryId": "burgers",
+      "name": "Veg Classic Burger",
+      "price": 100,
+      "diet": "veg",
+      "ingredients": [
+        "Bun",
+        "vegetable patty",
+        "lettuce",
+        "tomato",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "veg-classic-cheese-burger",
+      "categoryId": "burgers",
+      "name": "Veg Classic Cheese Burger",
+      "price": 120,
+      "diet": "veg",
+      "ingredients": [
+        "Bun",
+        "vegetable patty",
+        "cheese",
+        "lettuce",
+        "tomato",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "veg-paneer-burger",
+      "categoryId": "burgers",
+      "name": "Veg Paneer Burger",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Bun",
+        "crumbed paneer",
+        "lettuce",
+        "tomato",
+        "onion",
+        "mayo"
+      ],
+      "photo": "veg-paneer-burger",
+      "available": true
+    },
+    {
+      "id": "paneer-cheese-burger",
+      "categoryId": "burgers",
+      "name": "Paneer Cheese Burger",
+      "price": 180,
+      "diet": "veg",
+      "ingredients": [
+        "Bun",
+        "crumbed paneer",
+        "cheese",
+        "lettuce",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "classic-chicken-burger",
+      "categoryId": "burgers",
+      "name": "Classic Chicken Burger",
+      "price": 130,
+      "diet": "nonveg",
+      "ingredients": [
+        "Bun",
+        "chicken patty",
+        "lettuce",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-chicken-burger",
+      "categoryId": "burgers",
+      "name": "Peri Peri Chicken Burger",
+      "price": 150,
+      "diet": "nonveg",
+      "ingredients": [
+        "Bun",
+        "chicken patty",
+        "peri peri seasoning",
+        "lettuce",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-cheese-burger",
+      "categoryId": "burgers",
+      "name": "Chicken Cheese Burger",
+      "price": 160,
+      "diet": "nonveg",
+      "ingredients": [
+        "Bun",
+        "chicken patty",
+        "cheese",
+        "lettuce",
+        "mayo"
+      ],
+      "photo": "chicken-cheese-burger",
+      "available": true
+    },
+    {
+      "id": "peri-peri-chicken-cheese-burger",
+      "categoryId": "burgers",
+      "name": "Peri Peri Chicken Cheese Burger",
+      "price": 180,
+      "diet": "nonveg",
+      "ingredients": [
+        "Bun",
+        "chicken patty",
+        "peri peri seasoning",
+        "cheese",
+        "lettuce",
+        "mayo"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "classic-salted-fries",
+      "categoryId": "fries",
+      "name": "Classic Salted Fries",
+      "price": 120,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "salt"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-fries",
+      "categoryId": "fries",
+      "name": "Peri Peri Fries",
+      "price": 150,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "peri peri seasoning"
+      ],
+      "photo": "peri-peri-fries",
+      "available": true
+    },
+    {
+      "id": "chipotle-cheese-fries",
+      "categoryId": "fries",
+      "name": "Chipotle Cheese Fries",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "chipotle sauce",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "tandoori-fries",
+      "categoryId": "fries",
+      "name": "Tandoori Fries",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "tandoori seasoning"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "cheese-fries",
+      "categoryId": "fries",
+      "name": "Cheese Fries",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-cheese-fries",
+      "categoryId": "fries",
+      "name": "Peri Peri Cheese Fries",
+      "price": 170,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "peri peri seasoning",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "loaded-fries-veg",
+      "categoryId": "fries",
+      "name": "Loaded Fries (Veg)",
+      "price": 190,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "oil",
+        "cheese",
+        "vegetables",
+        "sauces"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "classic-chicken-fries",
+      "categoryId": "fries",
+      "name": "Classic Chicken Fries",
+      "price": 160,
+      "diet": "nonveg",
+      "ingredients": [
+        "Potato",
+        "chicken",
+        "oil",
+        "salt"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "cheese-chicken-fries",
+      "categoryId": "fries",
+      "name": "Cheese Chicken Fries",
+      "price": 190,
+      "diet": "nonveg",
+      "ingredients": [
+        "Potato",
+        "chicken",
+        "oil",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-chicken-fries",
+      "categoryId": "fries",
+      "name": "Peri Peri Chicken Fries",
+      "price": 190,
+      "diet": "nonveg",
+      "ingredients": [
+        "Potato",
+        "chicken",
+        "oil",
+        "peri peri seasoning"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-cheese-chicken-fries",
+      "categoryId": "fries",
+      "name": "Peri Peri Cheese Chicken Fries",
+      "price": 210,
+      "diet": "nonveg",
+      "ingredients": [
+        "Potato",
+        "chicken",
+        "oil",
+        "peri peri seasoning",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chipotle-chicken-fries",
+      "categoryId": "fries",
+      "name": "Chipotle Chicken Fries",
+      "price": 220,
+      "diet": "nonveg",
+      "ingredients": [
+        "Potato",
+        "chicken",
+        "oil",
+        "chipotle sauce"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "cheese-garlic-bread-veg",
+      "categoryId": "quick-bites",
+      "name": "Cheese Garlic Bread (Veg)",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Bread",
+        "butter",
+        "garlic",
+        "cheese",
+        "herbs"
+      ],
+      "photo": "cheese-garlic-bread",
+      "available": true
+    },
+    {
+      "id": "veggie-pizza-pocket",
+      "categoryId": "quick-bites",
+      "name": "Veggie Pizza Pocket",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Dough",
+        "vegetables",
+        "pizza sauce",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chilli-garlic-potato",
+      "categoryId": "quick-bites",
+      "name": "Chilli Garlic Potato",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Potato",
+        "garlic",
+        "chilli"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "cheese-corn-balls",
+      "categoryId": "quick-bites",
+      "name": "Cheese Corn Balls",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Sweetcorn",
+        "cheese",
+        "crumb coating"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-nuggets-8-pcs",
+      "categoryId": "quick-bites",
+      "name": "Chicken Nuggets (8 Pcs)",
+      "price": 150,
+      "diet": "nonveg",
+      "ingredients": [
+        "Chicken",
+        "crumb coating"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-popcorn",
+      "categoryId": "quick-bites",
+      "name": "Chicken Popcorn",
+      "price": 120,
+      "diet": "nonveg",
+      "ingredients": [
+        "Chicken",
+        "seasoned coating"
+      ],
+      "photo": "chicken-popcorn",
+      "available": true
+    },
+    {
+      "id": "chicken-kheema-garlic-bread",
+      "categoryId": "quick-bites",
+      "name": "Chicken Kheema Garlic Bread",
+      "price": 180,
+      "diet": "nonveg",
+      "ingredients": [
+        "Bread",
+        "chicken kheema",
+        "butter",
+        "garlic"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "veg-steamed-momos-6-pcs",
+      "categoryId": "momos",
+      "name": "Veg Steamed Momos (6 Pcs)",
+      "price": 120,
+      "diet": "veg",
+      "ingredients": [
+        "Flour wrapper",
+        "mixed vegetables"
+      ],
+      "photo": "veg-steamed-momos",
+      "available": true
+    },
+    {
+      "id": "paneer-steamed-momos",
+      "categoryId": "momos",
+      "name": "Paneer Steamed Momos",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Flour wrapper",
+        "paneer"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "veg-fried-momos",
+      "categoryId": "momos",
+      "name": "Veg Fried Momos",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Flour wrapper",
+        "mixed vegetables",
+        "oil"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "paneer-fried-momos",
+      "categoryId": "momos",
+      "name": "Paneer Fried Momos",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Flour wrapper",
+        "paneer",
+        "oil"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-steamed-momos-6-pcs",
+      "categoryId": "momos",
+      "name": "Chicken Steamed Momos (6 Pcs)",
+      "price": 140,
+      "diet": "nonveg",
+      "ingredients": [
+        "Flour wrapper",
+        "chicken"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-fried-momos",
+      "categoryId": "momos",
+      "name": "Chicken Fried Momos",
+      "price": 160,
+      "diet": "nonveg",
+      "ingredients": [
+        "Flour wrapper",
+        "chicken",
+        "oil"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "masala-maggie",
+      "categoryId": "maggie",
+      "name": "Masala Maggie",
+      "price": 80,
+      "diet": "veg",
+      "ingredients": [
+        "Noodles",
+        "masala"
+      ],
+      "photo": "masala-maggie",
+      "available": true
+    },
+    {
+      "id": "vegetable-masala-maggie",
+      "categoryId": "maggie",
+      "name": "Vegetable Masala Maggie",
+      "price": 110,
+      "diet": "veg",
+      "ingredients": [
+        "Noodles",
+        "masala",
+        "mixed vegetables"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "cheese-maggie",
+      "categoryId": "maggie",
+      "name": "Cheese Maggie",
+      "price": 100,
+      "diet": "veg",
+      "ingredients": [
+        "Noodles",
+        "masala",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-maggie",
+      "categoryId": "maggie",
+      "name": "Peri Peri Maggie",
+      "price": 100,
+      "diet": "veg",
+      "ingredients": [
+        "Noodles",
+        "peri peri seasoning"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peri-peri-cheese-maggie",
+      "categoryId": "maggie",
+      "name": "Peri Peri Cheese Maggie",
+      "price": 120,
+      "diet": "veg",
+      "ingredients": [
+        "Noodles",
+        "peri peri seasoning",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-maggie",
+      "categoryId": "maggie",
+      "name": "Chicken Maggie",
+      "price": 130,
+      "diet": "nonveg",
+      "ingredients": [
+        "Noodles",
+        "masala",
+        "chicken"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-peri-peri-maggie",
+      "categoryId": "maggie",
+      "name": "Chicken Peri Peri Maggie",
+      "price": 150,
+      "diet": "nonveg",
+      "ingredients": [
+        "Noodles",
+        "chicken",
+        "peri peri seasoning"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "chicken-cheese-peri-peri-maggie",
+      "categoryId": "maggie",
+      "name": "Chicken Cheese Peri Peri Maggie",
+      "price": 170,
+      "diet": "nonveg",
+      "ingredients": [
+        "Noodles",
+        "chicken",
+        "peri peri seasoning",
+        "cheese"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "classic-chocolate-milkshake",
+      "categoryId": "milkshakes",
+      "name": "Classic Chocolate Milkshake",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "chocolate",
+        "sugar"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "oreo-milkshake",
+      "categoryId": "milkshakes",
+      "name": "Oreo Milkshake",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "Oreo biscuits",
+        "cream"
+      ],
+      "photo": "oreo-milkshake",
+      "available": true
+    },
+    {
+      "id": "kit-kat-milkshake",
+      "categoryId": "milkshakes",
+      "name": "Kit Kat Milkshake",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "Kit Kat",
+        "chocolate"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "classic-cold-coffee",
+      "categoryId": "cold-coffee",
+      "name": "Classic Cold Coffee",
+      "price": 120,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "coffee",
+        "sugar"
+      ],
+      "photo": "classic-cold-coffee",
+      "available": true
+    },
+    {
+      "id": "chocolate-cold-coffee",
+      "categoryId": "cold-coffee",
+      "name": "Chocolate Cold Coffee",
+      "price": 140,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "coffee",
+        "chocolate"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "salted-caramel-coffee",
+      "categoryId": "cold-coffee",
+      "name": "Salted Caramel Coffee",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "coffee",
+        "salted caramel"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "hazelnut-cold-coffee",
+      "categoryId": "cold-coffee",
+      "name": "Hazelnut Cold Coffee",
+      "price": 160,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "coffee",
+        "hazelnut syrup"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "hot-coffee",
+      "categoryId": "hot-drinks",
+      "name": "Hot Coffee",
+      "price": 60,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "coffee"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "black-coffee",
+      "categoryId": "hot-drinks",
+      "name": "Black Coffee",
+      "price": 70,
+      "diet": "veg",
+      "ingredients": [
+        "Coffee",
+        "water"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "hot-chocolate",
+      "categoryId": "hot-drinks",
+      "name": "Hot Chocolate",
+      "price": 150,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "chocolate"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "tea",
+      "categoryId": "tea",
+      "name": "Tea",
+      "price": 30,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "tea",
+        "sugar"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "ginger-tea",
+      "categoryId": "tea",
+      "name": "Ginger Tea",
+      "price": 40,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "tea",
+        "ginger",
+        "sugar"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "elaichi-tea",
+      "categoryId": "tea",
+      "name": "Elaichi Tea",
+      "price": 40,
+      "diet": "veg",
+      "ingredients": [
+        "Milk",
+        "tea",
+        "cardamom",
+        "sugar"
+      ],
+      "photo": "elaichi-tea",
+      "available": true
+    },
+    {
+      "id": "lemon-tea",
+      "categoryId": "tea",
+      "name": "Lemon Tea",
+      "price": 40,
+      "diet": "veg",
+      "ingredients": [
+        "Tea",
+        "lemon",
+        "sugar"
+      ],
+      "photo": null,
+      "available": true
+    },
+    {
+      "id": "peach-ice-tea",
+      "categoryId": "iced-tea",
+      "name": "Peach Ice Tea",
+      "price": 130,
+      "diet": "veg",
+      "ingredients": [
+        "Tea",
+        "peach",
+        "sugar",
+        "ice"
+      ],
+      "photo": "peach-ice-tea",
+      "available": true
+    },
+    {
+      "id": "lemon-ice-tea",
+      "categoryId": "iced-tea",
+      "name": "Lemon Ice Tea",
+      "price": 130,
+      "diet": "veg",
+      "ingredients": [
+        "Tea",
+        "lemon",
+        "sugar",
+        "ice"
+      ],
+      "photo": null,
+      "available": true
+    }
+  ]
+}
