@@ -83,3 +83,27 @@ button { cursor:pointer; }
   .specialty-card img { height:220px; }
   .specialties h2 { font-size:34px; }
 }
+
+.dashboard-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.dashboard-head h1 { margin:4px 0 0; font-family:Georgia,serif; }
+.dashboard-link { width:auto; min-height:42px; display:grid; place-content:center; padding:0 14px; text-decoration:none; }
+.metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+.metric-grid article { background:#fff; border:1px solid #ddd5c2; border-radius:16px; padding:16px; display:grid; gap:6px; }
+.metric-grid article span { color:#6b6b62; font-size:13px; }
+.metric-grid article strong { font-family:Georgia,serif; font-size:26px; }
+.dashboard-tabs { display:flex; gap:8px; overflow-x:auto; margin-bottom:12px; }
+.dashboard-tabs button { border:1px solid #bbb; background:#fff; border-radius:999px; padding:10px 14px; white-space:nowrap; }
+.dashboard-tabs button.selected { background:var(--botanical); color:#fff; border-color:var(--botanical); }
+[hidden] { display:none !important; }
+.upi-qr { width:240px; max-width:100%; height:auto; margin:18px auto; border-radius:12px; }
+.upi-app-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.upi-app-grid a { min-height:48px; display:grid; place-content:center; text-align:center; border:1px solid #cfc7af; border-radius:12px; text-decoration:none; background:#fffaf0; font-weight:700; }
+.pos-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start; }
+.pos-menu { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+.pos-item { min-height:92px; border:1px solid #ddd5c2; border-radius:14px; background:#fff; padding:12px; display:flex; flex-direction:column; justify-content:space-between; text-align:left; }
+.pos-item span { color:var(--botanical); font-weight:800; }
+.pos-bill { margin:0; width:100%; }
+.kitchen-accepted { border-left:6px solid #d7b86a; }
+.kitchen-preparing { border-left:6px solid #e77a24; }
+.kitchen-ready { border-left:6px solid #1f5037; }
+@media(max-width:800px){ .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .pos-grid { grid-template-columns:1fr; } .pos-bill { position:relative; } }

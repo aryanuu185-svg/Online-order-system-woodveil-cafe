@@ -60,8 +60,9 @@ function validateOrder(body) {
   if (!/^[6-9]\d{9}$/.test(mobile)) throw new Error("Enter a valid 10-digit mobile number");
   const email = String(body.email || "").trim();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address");
-  if (!["dine-in", "takeaway"].includes(body.type)) throw new Error("Choose dine-in or takeaway");
+  if (!["dine-in", "takeaway", "delivery"].includes(body.type)) throw new Error("Choose dine-in, takeaway or delivery");
   if (body.type === "dine-in" && !/^T[0-9]{1,2}$/i.test(String(body.table || "").trim())) throw new Error("Enter a valid table number");
+  if (body.type === "delivery" && String(body.address || "").trim().length < 8) throw new Error("Enter a valid delivery address");
   if (!["upi", "counter"].includes(body.paymentMethod)) throw new Error("Choose a payment method");
   if (!Array.isArray(body.lines) || body.lines.length === 0) throw new Error("Cart is empty");
 
@@ -72,17 +73,27 @@ function validateOrder(body) {
     return { itemId:item.id, name:item.name, quantity, price:item.price, total:item.price * quantity };
   });
   const total = lines.reduce((sum, line) => sum + line.total, 0);
+  const couponDiscount = Math.min(Math.max(Number(body.couponDiscount || 0),0),total);
+  const gstRate = [0,5,18].includes(Number(body.gstRate)) ? Number(body.gstRate) : 0;
+  const discountedSubtotal = Math.max(0,total - couponDiscount);
+  const gst = Math.round(discountedSubtotal * gstRate / 100);
+  const discountedTotal = discountedSubtotal + gst;
   return {
     customer,
     mobile,
     email,
     type: body.type,
     table: body.type === "dine-in" ? `T${String(body.table).replace(/^\D*/, "").padStart(2, "0")}` : null,
+    address: body.type === "delivery" ? String(body.address).trim().slice(0,300) : null,
     notes: String(body.notes || "").trim().slice(0, 300),
+    coupon: String(body.coupon || "").trim().slice(0,30).toUpperCase(),
+    couponDiscount,
     paymentMethod: body.paymentMethod,
     lines,
     subtotal: total,
-    total,
+    gstRate,
+    gst,
+    total: discountedTotal,
   };
 }
 
@@ -170,6 +181,18 @@ export default async request => {
         if (existing) return json(200, existing);
       }
       const validated = validateOrder(body);
+      if (validated.coupon) {
+        const coupons = (await store().get("coupons", {type:"json"})) || [];
+        const coupon = coupons.find(row => row.active && row.code === validated.coupon);
+        if (!coupon) validated.coupon = "";
+        else {
+          const discount = coupon.type === "fixed" ? coupon.value : Math.round(validated.subtotal * coupon.value / 100);
+          validated.couponDiscount = Math.min(discount,validated.subtotal);
+          const net = Math.max(0,validated.subtotal-validated.couponDiscount);
+          validated.gst = Math.round(net * (validated.gstRate || 0) / 100);
+          validated.total = net + validated.gst;
+        }
+      } else validated.couponDiscount = 0;
       const order = { number:nextOrderNumber(), ...validated, status:"received", paymentStatus:"Pending", createdAt:new Date().toISOString(), idempotency };
       await saveOrder(order);
       await sendNotifications(order);
@@ -246,8 +269,134 @@ export default async request => {
     if (!["accepted","rejected","preparing","ready","completed"].includes(status)) return json(400,{error:"Invalid status"});
     if (order.status === "completed" || order.status === "rejected") return json(400,{error:"Final order status cannot be changed"});
     order.status = status;
+    if (status === "completed") {
+      const inventory = (await store().get("inventory", {type:"json"})) || [];
+      for (const line of order.lines || []) {
+        const item = itemMap.get(line.itemId);
+        if (!item) continue;
+        const ingredients = item.categoryId === "cold-coffee" || item.categoryId === "hot-drinks" || item.categoryId === "milkshakes"
+          ? ["Milk","Sugar"]
+          : item.categoryId === "pizza" ? ["Pizza base"] : [];
+        for (const ingredient of ingredients) {
+          const stock = inventory.find(row => row.name?.toLowerCase() === ingredient.toLowerCase());
+          if (stock) stock.quantity = Math.max(0,Number(stock.quantity||0)-Number(line.quantity||1));
+        }
+      }
+      await store().setJSON("inventory",inventory);
+    }
     await saveOrder(order);
     return json(200,order);
+  }
+
+  if (path === "/admin/overview" && method === "GET") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const { blobs } = await store().list({prefix:"order:"});
+    const orders = [];
+    for (const blob of blobs) {
+      const order = await getOrder(blob.key.replace(/^order:/,""));
+      if (order) orders.push(order);
+    }
+    const paid = orders.filter(order => ["Paid","Verified"].includes(order.paymentStatus));
+    const totalRevenue = paid.reduce((sum, order) => sum + Number(order.total || 0), 0);
+    const today = new Date().toISOString().slice(0,10);
+    const dailyRevenue = paid.filter(order => order.createdAt?.slice(0,10) === today).reduce((sum, order) => sum + Number(order.total || 0), 0);
+    const inventory = (await store().get("inventory", {type:"json"})) || [];
+    const coupons = (await store().get("coupons", {type:"json"})) || [];
+    const employees = (await store().get("employees", {type:"json"})) || [];
+    return json(200,{
+      totalRevenue,dailyRevenue,totalOrders:orders.length,pendingOrders:orders.filter(order => !["completed","rejected"].includes(order.status)).length,
+      completedOrders:orders.filter(order => order.status === "completed").length,orders,inventory,coupons,employees,
+    });
+  }
+
+  if (path === "/admin/inventory" && method === "POST") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const body = await request.json();
+    const inventory = (await store().get("inventory", {type:"json"})) || [];
+    const index = inventory.findIndex(row => row.id === body.id);
+    if (index >= 0) inventory[index] = {...inventory[index], ...body};
+    else inventory.push({id:body.id || crypto.randomUUID(),name:String(body.name||""),unit:String(body.unit||"units"),quantity:Number(body.quantity||0),lowStock:Number(body.lowStock||5)});
+    await store().setJSON("inventory",inventory);
+    return json(200,{inventory});
+  }
+
+  if (path === "/admin/coupons" && method === "POST") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const body = await request.json();
+    const coupons = (await store().get("coupons", {type:"json"})) || [];
+    const coupon = {code:String(body.code||"").trim().toUpperCase(),type:body.type==="fixed"?"fixed":"percent",value:Number(body.value||0),active:body.active!==false};
+    const index = coupons.findIndex(row => row.code === coupon.code);
+    if (index >= 0) coupons[index] = coupon; else coupons.push(coupon);
+    await store().setJSON("coupons",coupons);
+    return json(200,{coupons});
+  }
+
+  if (path === "/coupons/validate" && method === "POST") {
+    const {code,subtotal} = await request.json();
+    const coupons = (await store().get("coupons", {type:"json"})) || [];
+    const coupon = coupons.find(row => row.active && row.code === String(code||"").trim().toUpper());
+    if (!coupon) return json(404,{error:"Invalid coupon"});
+    const discount = coupon.type === "fixed" ? coupon.value : Math.round(Number(subtotal||0) * coupon.value / 100);
+    return json(200,{code:coupon.code,discount:Math.min(discount,Number(subtotal||0))});
+  }
+
+  if (path === "/admin/employees" && method === "POST") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const body = await request.json();
+    const employees = (await store().get("employees", {type:"json"})) || [];
+    const employee = {id:crypto.randomUUID(),name:String(body.name||""),role:String(body.role||"General Staff"),active:body.active!==false,password:String(body.password||""),activity:[]};
+    employees.push(employee);
+    await store().setJSON("employees",employees);
+    return json(200,{employee:{...employee,password:undefined}});
+  }
+
+  if (path === "/payments/manual-submit" && method === "POST") {
+    const {orderNumber,reference,method} = await request.json();
+    const order = await getOrder(orderNumber);
+    if (!order) return json(404,{error:"Order not found"});
+    if (!reference) return json(400,{error:"Payment reference is required"});
+    order.paymentStatus = "Submitted";
+    order.paymentReference = String(reference).slice(0,100);
+    order.paymentMethod = method || "upi";
+    await saveOrder(order);
+    return json(200,{paymentStatus:"Submitted"});
+  }
+
+  if (path.startsWith("/admin/payments/") && method === "POST") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const parts = path.split("/");
+    const number = decodeURIComponent(parts[3]);
+    const action = parts[4];
+    const order = await getOrder(number);
+    if (!order) return json(404,{error:"Order not found"});
+    if (action === "verify") order.paymentStatus = "Verified";
+    else if (action === "fail") order.paymentStatus = "Failed";
+    else if (action === "refund") order.paymentStatus = "Refunded";
+    else return json(400,{error:"Invalid payment action"});
+    await saveOrder(order);
+    return json(200,order);
+  }
+
+  if (path === "/admin/menu" && method === "PATCH") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const {itemId,changes} = await request.json();
+    const customMenu = (await store().get("menu-overrides", {type:"json"})) || {};
+    customMenu[itemId] = {...(customMenu[itemId]||{}),...changes};
+    await store().setJSON("menu-overrides",customMenu);
+    return json(200,{ok:true});
+  }
+
+  if (path === "/admin/report" && method === "GET") {
+    if (!staffAuthenticated(request)) return json(401,{error:"Unauthorized"});
+    const { blobs } = await store().list({prefix:"order:"});
+    const orders = [];
+    for (const blob of blobs) {
+      const order = await getOrder(blob.key.replace(/^order:/,""));
+      if (order) orders.push(order);
+    }
+    const rows = [["Order","Date","Customer","Mobile","Type","Status","Payment","Total"],...orders.map(order => [order.number,order.createdAt,order.customer,order.mobile,order.type,order.status,order.paymentStatus,order.total])];
+    const csv = rows.map(row => row.map(value => `"${String(value??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+    return new Response(csv,{headers:{"Content-Type":"text/csv","Content-Disposition":"attachment; filename=woodveil-sales.csv"}});
   }
 
   return json(404,{error:"Not found"});
